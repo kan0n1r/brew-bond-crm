@@ -8,12 +8,13 @@ import javax.servlet.http.HttpServletResponse;
 public final class CheckoutServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        if (request.getSession(false) == null
-                || CartServlet.cart(request.getSession(false)).isEmpty()) {
+        java.util.Map<Integer, Integer> cart = CartServlet.cart(request);
+        if (cart.isEmpty()) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Your cart is empty.");
             return;
         }
-        CartServlet.cart(request.getSession(false)).clear();
+        cart.clear();
+        CartCookie.write(request, response, cart);
         response.sendRedirect(request.getContextPath() + "/?checkout=complete");
     }
 }

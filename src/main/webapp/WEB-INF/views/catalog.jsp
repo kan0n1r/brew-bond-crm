@@ -7,8 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BrewBond CRM</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/shop.css">
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@latest/dist/htmx.min.js" defer></script>
 </head>
-<body>
+<body hx-boost="true">
 <header>
     <a class="brand" href="${pageContext.request.contextPath}/">
         <img src="${pageContext.request.contextPath}/shop-logo.svg" alt="" width="48" height="48">
@@ -41,6 +42,7 @@
         <input id="q" name="q" maxlength="80" value="<c:out value='${search}'/>">
         <button type="submit">Search</button>
     </form>
+    <c:if test="${not empty summary}"><p class="lead"><c:out value="${summary}"/></p></c:if>
     <section class="products">
         <c:forEach var="product" items="${products}">
             <article class="card">

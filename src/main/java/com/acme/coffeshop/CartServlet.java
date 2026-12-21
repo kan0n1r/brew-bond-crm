@@ -20,7 +20,7 @@ public final class CartServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         HttpSession session = request.getSession(true);
-        Map<Integer, Integer> cart = cart(session);
+        Map<Integer, Integer> cart = cart(request);
         List<CartLine> lines = new ArrayList<>();
         long total = 0;
         try (Connection connection = ShopDatabase.connect();
@@ -44,6 +44,17 @@ public final class CartServlet extends HttpServlet {
         request.setAttribute("total", total);
         request.setAttribute("csrf", SecuritySupport.csrfToken(session));
         request.getRequestDispatcher("/WEB-INF/views/cart.jsp").forward(request, response);
+    }
+
+    static Map<Integer, Integer> cart(HttpServletRequest request) {
+        HttpSession session = request.getSession(true);
+        if (session.getAttribute("cart") == null) {
+            Map<Integer, Integer> saved = CartCookie.read(request);
+            if (saved != null) {
+                session.setAttribute("cart", saved);
+            }
+        }
+        return cart(session);
     }
 
     @SuppressWarnings("unchecked")

@@ -41,13 +41,14 @@ public final class CartAddServlet extends HttpServlet {
             throw new ServletException("Unable to validate the product.", exception);
         }
 
-        Map<Integer, Integer> cart = CartServlet.cart(request.getSession(true));
+        Map<Integer, Integer> cart = CartServlet.cart(request);
         int current = cart.getOrDefault(productId, 0);
         if (current + quantity > 10) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "The cart limit is 10 per product.");
             return;
         }
         cart.put(productId, current + quantity);
+        CartCookie.write(request, response, cart);
         response.sendRedirect(request.getContextPath() + "/cart");
     }
 }

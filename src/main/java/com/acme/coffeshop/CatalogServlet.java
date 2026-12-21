@@ -10,6 +10,7 @@ import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import org.apache.commons.text.StringSubstitutor;
 
 public final class CatalogServlet extends HttpServlet {
     @Override
@@ -45,6 +46,10 @@ public final class CatalogServlet extends HttpServlet {
 
         request.setAttribute("products", products);
         request.setAttribute("search", search);
+        if (!search.isEmpty()) {
+            request.setAttribute("summary", StringSubstitutor.createInterpolator().replace(
+                    products.size() + " result(s) for \"" + search + "\" as of ${date:yyyy-MM-dd HH:mm}"));
+        }
         request.setAttribute("csrf", SecuritySupport.csrfToken(request.getSession(true)));
         request.getRequestDispatcher("/WEB-INF/views/catalog.jsp").forward(request, response);
     }
