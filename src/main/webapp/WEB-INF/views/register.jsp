@@ -2,8 +2,8 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create account - BrewBond CRM</title><link rel="stylesheet" href="${pageContext.request.contextPath}/shop.css"></head>
-<body>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create account - BrewBond CRM</title><link rel="stylesheet" href="${pageContext.request.contextPath}/shop.css"><script src="https://cdn.jsdelivr.net/npm/htmx.org@latest/dist/htmx.min.js" defer></script></head>
+<body hx-boost="true">
 <main class="narrow">
     <a class="brand" href="${pageContext.request.contextPath}/">
         <img src="${pageContext.request.contextPath}/shop-logo.svg" alt="" width="48" height="48">

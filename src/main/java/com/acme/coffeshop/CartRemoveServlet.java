@@ -10,9 +10,9 @@ public final class CartRemoveServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         try {
             int productId = Integer.parseInt(request.getParameter("productId"));
-            if (request.getSession(false) != null) {
-                CartServlet.cart(request.getSession(false)).remove(productId);
-            }
+            java.util.Map<Integer, Integer> cart = CartServlet.cart(request);
+            cart.remove(productId);
+            CartCookie.write(request, response, cart);
         } catch (NumberFormatException exception) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid product.");
             return;

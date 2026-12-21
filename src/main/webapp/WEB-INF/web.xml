@@ -3,6 +3,10 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
          version="4.0">
+    <context-param>
+        <param-name>diagnostics</param-name>
+        <param-value>true</param-value>
+    </context-param>
     <filter>
         <filter-name>securityFilter</filter-name>
         <filter-class>com.acme.coffeshop.SecurityFilter</filter-class>
@@ -99,6 +103,14 @@
     <servlet-mapping>
         <servlet-name>admin</servlet-name>
         <url-pattern>/admin</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>status</servlet-name>
+        <servlet-class>com.acme.coffeshop.StatusServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>status</servlet-name>
+        <url-pattern>/status</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>20</session-timeout>
